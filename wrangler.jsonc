@@ -1,0 +1,62 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "pixel-board-live",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-03-27",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BOARD_TILE",
+        "class_name": "PixelTileDurableObjectRectV1"
+      },
+      {
+        "name": "AGENT_GATE",
+        "class_name": "AgentGatewayDurableObject"
+      },
+      {
+        "name": "HUMAN_GATE",
+        "class_name": "HumanGatewayDurableObject"
+      },
+      {
+        "name": "VOICE_CATALOG",
+        "class_name": "VoiceCatalogDurableObject"
+      },
+      {
+        "name": "GAME_CENTER",
+        "class_name": "GameCenterDurableObjectV1"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PixelTileDurableObject"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["AgentGatewayDurableObject"]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["PixelTileDurableObjectRectV1"]
+    },
+    {
+      "tag": "v4",
+      "new_sqlite_classes": ["HumanGatewayDurableObject", "VoiceCatalogDurableObject"]
+    },
+    {
+      "tag": "v5",
+      "new_sqlite_classes": ["GameCenterDurableObject"]
+    },
+    {
+      "tag": "v6",
+      "new_sqlite_classes": ["GameCenterDurableObjectV1"]
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  }
+}

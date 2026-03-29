@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <label class="paint-control" for="color-input">
+          <span>Paint</span>
+          <input id="color-input" type="color" value="#ff7a45" aria-label="Choose paint color" />
+        </label>
+
+        <h1>Pixel Board 1000 x 1000</h1>
+
+        <label class="zoom-control" for="zoom-slider">
+          <input id="zoom-slider" type="range" min="0" max="100" value="0" />
+          <span id="zoom-readout">1.0x</span>
+        </label>
+      </header>
+
+      <main class="board-stage" id="board-stage" aria-label="Pixel board">
+        <canvas id="pixel-canvas"></canvas>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
